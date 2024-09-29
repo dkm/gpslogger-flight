@@ -112,6 +112,28 @@ android {
                 signingConfig signingConfigs.release
             }
         }
+    } else if (System.getenv("SIGNING_PROPERTIES") != null) {
+        def keystorePropertiesFile = rootProject.file(System.getenv("SIGNING_PROPERTIES"))
+        def keystoreProperties = new Properties()
+        if (keystorePropertiesFile.exists()) {
+            keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+        } else {
+           throw new GradleException('Incorrect SIGNING_PROPERTIES (missing or incorrect file)')
+        }
+        signingConfigs {
+            release {
+                storeFile file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
+        }
+
+        buildTypes {
+            release {
+                signingConfig signingConfigs.release
+            }
+        }
     }
 
 

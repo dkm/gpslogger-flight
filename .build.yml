@@ -1,0 +1,33 @@
+## CI for sr.ht
+
+image: debian/unstable
+arch: amd64
+secrets:
+  - 3713c396-d546-4b13-9572-e1756be6d41d # keystore
+  - 97132a76-bebd-4ba3-8db2-cd872e1fa1df # signing properties
+
+packages:
+  - build-essential
+  - android-sdk
+  - openjdk-17-jdk
+  - gradle
+  - sdkmanager
+tasks:
+  - setup: |
+      export ANDROID_SDK_ROOT=~/android
+      yes | sdkmanager --licenses
+      echo "export ANDROID_SDK_ROOT=~/android" >> ~/.buildenv
+      cp sign.properties gpslogger
+      cp ks.jks gpslogger/
+
+  - debug-build-and-test: |
+      cd gpslogger
+      ./gradlew assembleDebugUnitTest -Dpre-dex=false --no-configuration-cache
+
+  - release-build: |
+      cd gpslogger
+      export SIGNING_PROPERTIES=sign.properties
+      ./gradlew :gpslogger:assembleRelease
+      find -name "*.apk"
+artifacts:
+  - gpslogger/gpslogger/build/outputs/apk/release/gpslogger-release.apk

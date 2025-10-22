@@ -70,6 +70,11 @@
             app:icon="@drawable/opengts" />
 
         <com.mendhak.gpslogger.ui.components.SwitchPlusClickPreference
+            android:key="puretrack_enabled"
+            android:title="@string/puretrack_setup_title"
+            app:icon="@drawable/email" />
+
+        <com.mendhak.gpslogger.ui.components.SwitchPlusClickPreference
             android:key="osm_enabled"
             android:title="@string/osm_setup_title"
             app:icon="@drawable/openstreetmap" />

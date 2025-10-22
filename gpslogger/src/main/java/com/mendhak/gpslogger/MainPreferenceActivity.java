@@ -117,6 +117,10 @@ public class MainPreferenceActivity extends AppCompatActivity {
                 setTitle(R.string.opengts_setup_title);
                 preferenceFragmentCompat = new OpenGTSFragment();
                 break;
+            case PREFERENCE_FRAGMENTS.PURETRACK:
+                setTitle(R.string.puretrack_setup_title);
+                preferenceFragmentCompat = new PureTrackFragment();
+                break;
             case PREFERENCE_FRAGMENTS.CUSTOMURL:
                 setTitle(R.string.log_customurl_title);
                 preferenceFragmentCompat = new CustomUrlFragment();
@@ -189,6 +193,7 @@ public class MainPreferenceActivity extends AppCompatActivity {
         public static final String GOOGLEDRIVE = "GoogleDriveSettingsFragment";
         public static final String OWNCLOUD = "OwnCloudAuthorizationFragment";
         public static final String OSM = "OSMAuthorizationFragment";
+        public static final String PURETRACK = "PuretrackFragment";
         public static final String SFTP = "SFTPSettingsFragment";
     }
 

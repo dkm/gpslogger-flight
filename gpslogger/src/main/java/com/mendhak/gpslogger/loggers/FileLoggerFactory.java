@@ -31,6 +31,7 @@ import com.mendhak.gpslogger.loggers.gpx.Gpx10FileLogger;
 import com.mendhak.gpslogger.loggers.gpx.Gpx11FileLogger;
 import com.mendhak.gpslogger.loggers.kml.Kml22FileLogger;
 import com.mendhak.gpslogger.loggers.opengts.OpenGTSLogger;
+import com.mendhak.gpslogger.loggers.puretrack.PureTrackLogger;
 
 
 import java.io.File;
@@ -76,6 +77,12 @@ public class FileLoggerFactory {
 
         if (preferenceHelper.shouldLogToOpenGTS()) {
             loggers.add(new OpenGTSLogger(context));
+        }
+
+        if (preferenceHelper.shouldLogToPureTrack()) {
+            loggers.add(new PureTrackLogger(preferenceHelper.getPureTrackDeviceID(), preferenceHelper.getPureTrackLabel(),
+                    preferenceHelper.getPureTrackRego(), preferenceHelper.getPureTrackUsername(),
+                    preferenceHelper.getPureTrackType(), context));
         }
 
         if (preferenceHelper.shouldLogToCustomUrl()) {

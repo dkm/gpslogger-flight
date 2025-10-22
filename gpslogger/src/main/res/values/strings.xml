@@ -242,6 +242,18 @@
     <string name="pref_general_title">General Options</string>
     <string name="pref_general_summary">Startup and display options</string>
 
+    <string name="puretrack_summary">PureTrack</string>
+    <string name="puretrack_title">PureTrack title</string>
+    <string name="puretrack_setup_title">PureTrack</string>
+    <string name="puretrack_summary_detailed">PureTrack XXXX</string>
+    <string name="puretrack_label">Label</string>
+    <string name="puretrack_label_input">Label (Optional - free form)</string>
+    <string name="puretrack_deviceid">Device ID</string>
+    <string name="puretrack_rego">Registration</string>
+    <string name="puretrack_rego_input">Registration (Optional - only for registered aircraft)</string>
+    <string name="puretrack_username">Username</string>
+    <string name="puretrack_username_input">Username (Optional - May match puretrack user if existing)</string>
+    <string name="puretrack_type">Type</string>
 
     <string name="emailprovider_google">Google Mail</string>
     <string name="emailprovider_yahoo">Yahoo! Mail</string>

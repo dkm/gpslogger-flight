@@ -997,6 +997,55 @@ public class PreferenceHelper {
         prefs.edit().putString(PreferenceNames.OPENSTREETMAP_VISIBILITY, visibility).apply();
     }
 
+    @ProfilePreference(name= PreferenceNames.LOG_TO_PURETRACK)
+    public boolean shouldLogToPureTrack() {
+        return prefs.getBoolean(PreferenceNames.LOG_TO_PURETRACK, false);
+    }
+
+    @ProfilePreference(name= PreferenceNames.PURETRACK_TYPE)
+    public String getPureTrackType() {
+        return prefs.getString(PreferenceNames.PURETRACK_TYPE, "0");
+    }
+
+    public void setPureTrackType(String type) {
+        prefs.edit().putString(PreferenceNames.PURETRACK_TYPE, type).apply();
+    }
+
+    @ProfilePreference(name= PreferenceNames.PURETRACK_USERNAME)
+    public String getPureTrackUsername() {
+        return prefs.getString(PreferenceNames.PURETRACK_USERNAME, "");
+    }
+
+    public void setPureTrackUsername(String username) {
+        prefs.edit().putString(PreferenceNames.PURETRACK_USERNAME, username).apply();
+    }
+
+    @ProfilePreference(name= PreferenceNames.PURETRACK_REGO)
+    public String getPureTrackRego() {
+        return prefs.getString(PreferenceNames.PURETRACK_REGO, "");
+    }
+
+    public void setPureTrackRego(String rego) {
+        prefs.edit().putString(PreferenceNames.PURETRACK_REGO, rego).apply();
+    }
+
+    @ProfilePreference(name= PreferenceNames.PURETRACK_LABEL)
+    public String getPureTrackLabel() {
+        return prefs.getString(PreferenceNames.PURETRACK_LABEL, "");
+    }
+
+    public void setPureTrackLabel(String label) {
+        prefs.edit().putString(PreferenceNames.PURETRACK_LABEL, label).apply();
+    }
+
+    @ProfilePreference(name= PreferenceNames.PURETRACK_DEVICEID)
+    public String getPureTrackDeviceID() {
+        return prefs.getString(PreferenceNames.PURETRACK_DEVICEID, "");
+    }
+
+    public void setPureTrackDeviceID(String deviceid) {
+        prefs.edit().putString(PreferenceNames.PURETRACK_DEVICEID, deviceid).apply();
+    }
 
     /**
      * Whether to auto send to OpenStreetMap

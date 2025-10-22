@@ -42,6 +42,8 @@ public  class PreferenceNames {
     public static final String LOG_TO_GEOJSON = "log_geojson";
     public static final String LOG_TO_NMEA = "log_nmea";
     public static final String LOG_TO_URL = "log_customurl_enabled";
+    public static final String LOG_TO_PURETRACK = "log_puretrack_enabled";
+
     public static final String LOG_TO_URL_PATH = "log_customurl_url";
     public static final String LOG_TO_URL_BODY = "log_customurl_body";
     public static final String LOG_TO_URL_HEADERS = "log_customurl_headers";
@@ -80,6 +82,15 @@ public  class PreferenceNames {
     public static final String OPENGTS_SERVER_PATH = "autoopengts_server_path";
     public static final String OPENGTS_DEVICE_ID = "opengts_device_id";
     public static final String OPENGTS_ACCOUNT_NAME = "opengts_accountname";
+
+    public static final String PURETRACK_REGO = "puretrack_rego";
+    public static final String PURETRACK_USERNAME = "puretrack_username";
+    public static final String PURETRACK_TYPE = "puretrack_type";
+
+    public static final String PURETRACK_LABEL = "puretrack_label";
+    public static final String PURETRACK_DEVICEID = "puretrack_deviceid";
+
+
     public static final String HIDE_NOTIFICATION_BUTTONS = "hide_notification_buttons";
     public static final String HIDE_NOTIFICATION_FROM_STATUS_BAR = "hide_notification_from_status_bar";
     public static final String HIDE_NOTIFICATION_FROM_LOCK_SCREEN = "hide_notification_from_lock_screen";

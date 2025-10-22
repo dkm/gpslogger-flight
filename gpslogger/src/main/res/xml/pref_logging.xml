@@ -36,6 +36,12 @@
         android:title="@string/log_opengts_title"
         app:iconSpaceReserved="false" />
 
+        <com.mendhak.gpslogger.ui.components.SwitchPlusClickPreference
+        android:key="puretrack_enabled"
+        android:summary="@string/puretrack_summary"
+        android:title="@string/puretrack_title"
+        app:iconSpaceReserved="false" />
+
     <SwitchPreferenceCompat
         android:key="log_plain_text"
         android:summary="@string/log_plain_text_summary"

@@ -46,14 +46,14 @@
 
         <service android:name=".GpsLoggingService"  android:exported="true" android:stopWithTask="false" android:foregroundServiceType="location">
             <intent-filter>
-                <action android:name="com.mendhak.gpslogger.GpsLoggingService" />
+                <action android:name="${applicationId}.GpsLoggingService" />
             </intent-filter>
         </service>
 
 
 
         <activity
-            android:name=".GpsMainActivity"
+            android:name="com.mendhak.gpslogger.GpsMainActivity"
             android:configChanges="locale"
             android:label="@string/app_name"
             android:launchMode="singleTask"
@@ -67,7 +67,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
             <intent-filter>
-                <action android:name="com.mendhak.gpslogger.HANDLE_AUTHORIZATION_RESPONSE"/>
+                <action android:name="${applicationId}.HANDLE_AUTHORIZATION_RESPONSE"/>
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
             <meta-data android:name="android.app.shortcuts"
@@ -81,14 +81,14 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
 
-                <data android:scheme="com.mendhak.gpslogger"
+                <data android:scheme="${applicationId}"
                     android:path="/oauth2googledrive"/>
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:host="oauth2openstreetmap" android:scheme="com.mendhak.gpslogger" />
+                <data android:host="oauth2openstreetmap" android:scheme="${applicationId}" />
             </intent-filter>
         </activity>
 
@@ -176,7 +176,7 @@
         <receiver android:name=".TaskerReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.mendhak.gpslogger.TASKER_COMMAND" />
+                <action android:name="${applicationId}.TASKER_COMMAND" />
             </intent-filter>
         </receiver>
 
@@ -192,16 +192,16 @@
             >
             <intent-filter>
                 <action android:name="android.intent.category.DEFAULT" />
-                <category android:name="com.mendhak.gpslogger.NOTIFICATION_BUTTON" />
+                <category android:name="${applicationId}.NOTIFICATION_BUTTON" />
             </intent-filter>
         </activity>
 
-        <provider android:name=".common.ContentApi" android:authorities="com.mendhak.gpslogger" android:exported="true"
-                  tools:ignore="ExportedContentProvider"/>
+        <provider android:name=".common.ContentApi" android:authorities="${applicationId}" android:exported="true"
+            tools:ignore="ExportedContentProvider"/>
 
         <provider
             android:name="com.mendhak.gpslogger.common.GpsLoggerFileProvider"
-            android:authorities="com.mendhak.gpslogger.fileprovider"
+            android:authorities="${applicationId}.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data

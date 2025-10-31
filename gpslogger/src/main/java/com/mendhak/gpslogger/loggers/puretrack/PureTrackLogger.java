@@ -89,7 +89,7 @@ public class PureTrackLogger implements FileLogger {
 
         data.put("key", "gpslogger");
 
-        data.put("type", 0);
+        data.put("type", this.type);
         data.put("deviceID", this.deviceID);
         // data.put("username", "dumb-username");
 

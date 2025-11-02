@@ -2,9 +2,6 @@
 
 image: debian/unstable
 arch: amd64
-secrets:
-  - 3713c396-d546-4b13-9572-e1756be6d41d # keystore
-  - 97132a76-bebd-4ba3-8db2-cd872e1fa1df # signing properties
 
 packages:
   - build-essential
@@ -12,22 +9,48 @@ packages:
   - openjdk-17-jdk
   - gradle
   - sdkmanager
+  ## for hut
+  - golang-go
+  - scdoc
+secrets:
+   - 887b1319-da3f-4542-ab18-4bc1411c067f # for hut token
+sources:
+  - "https://git.sr.ht/~xenrox/hut/"
 tasks:
   - setup: |
       export ANDROID_SDK_ROOT=~/android
       yes | sdkmanager --licenses
       echo "export ANDROID_SDK_ROOT=~/android" >> ~/.buildenv
-      cp sign.properties gpslogger
-      cp ks.jks gpslogger/
 
-  - debug-build-and-test: |
+      GPSLOGGER_REV=$(git -C gpslogger rev-parse HEAD)
+      echo "export GPSLOGGER_REV=$GPSLOGGER_REV" >> ~/.buildenv
+
+  - install-hut: |
+      cd hut
+      make
+      sudo make install PREFIX=/usr/
+
+  - unit-test: |
       cd gpslogger
       ./gradlew assembleDebugUnitTest -Dpre-dex=false --no-configuration-cache
 
+  - check-tag: |
+      if TAG=$(git describe --exact-match --tags 2>/dev/null); then
+        echo "FOUND tag: $TAG"
+        echo "export TAG="$TAG" >> ~/.buildenv
+      else
+        echo "No tag found"
+        echo "export TAG="" >> ~/.buildenv
+      fi
+
+  - debug-build: |
+      sed -i -e "s@{{GPSLOGGER_REF}}@$GPSLOGGER_REF@g" gpslogger/ci/debug.yml
+      hut builds submit gpslogger/ci/debug.yml
+
   - release-build: |
-      cd gpslogger
-      export SIGNING_PROPERTIES=sign.properties
-      ./gradlew :gpslogger:assembleRelease
-      find -name "*.apk"
-artifacts:
-  - gpslogger/gpslogger/build/outputs/apk/release/gpslogger-release.apk
+      if [ "$TAG" = "" ]; then
+          echo "No tag, no need for release build"
+          exit 0
+      fi
+      sed -i -e "s@{{GPSLOGGER_REF}}@$GPSLOGGER_REF@g" gpslogger/ci/release.yml
+      hut builds submit gpslogger/ci/release.yml

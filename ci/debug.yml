@@ -1,0 +1,24 @@
+image: debian/unstable
+arch: amd64
+
+packages:
+  - build-essential
+  - android-sdk
+  - openjdk-17-jdk
+  - gradle
+  - sdkmanager
+sources:
+  - "https://git.sr.ht/~dkm/gpslogger#{{GPSLOGGER_REF}}"
+
+tasks:
+  - setup: |
+      export ANDROID_SDK_ROOT=~/android
+      yes | sdkmanager --licenses
+      echo "export ANDROID_SDK_ROOT=~/android" >> ~/.buildenv
+
+  - debug-build-and-test: |
+      cd gpslogger
+      ./gradlew assembleDebug
+
+artifacts:
+  - gpslogger/gpslogger/build/outputs/apk/debug/gpslogger-debug.apk

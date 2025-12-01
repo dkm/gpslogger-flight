@@ -103,6 +103,10 @@ public class PureTrackFragment extends PreferenceFragmentCompat implements
         Preference pt_rego = findPreference(PreferenceNames.PURETRACK_REGO);
         pt_rego.setSummary(PreferenceHelper.getInstance().getPureTrackRego());
         pt_rego.setOnPreferenceClickListener(this);
+
+        Preference pt_public_url = findPreference(PreferenceNames.PURETRACK_PUBLIC_URL);
+        pt_public_url.setSummary(createPublicUrl());
+        pt_public_url.setOnPreferenceClickListener(this);
     }
 
     @Override
@@ -131,6 +135,11 @@ public class PureTrackFragment extends PreferenceFragmentCompat implements
                                     .required()
                     )
                     .show(this, PreferenceNames.PURETRACK_DEVICEID);
+        }  else if (preference.getKey().equalsIgnoreCase(PreferenceNames.PURETRACK_PUBLIC_URL)){
+            ClipboardManager clipboard = (ClipboardManager) getActivity().getSystemService(Context.CLIPBOARD_SERVICE);
+            ClipData clip = ClipData.newPlainText(PreferenceNames.PURETRACK_PUBLIC_URL, createPublicUrl());
+            clipboard.setPrimaryClip(clip);
+            ret = true;
         } else if (preference.getKey().equalsIgnoreCase(PreferenceNames.PURETRACK_USERNAME)) {
             SimpleFormDialog.build()
                     .title(R.string.puretrack_username_input)
@@ -173,6 +182,15 @@ public class PureTrackFragment extends PreferenceFragmentCompat implements
             ret = true;
         }
         return ret;
+    }
+
+    private String createPublicUrl() {
+        // Returns the stable URL that links to the current tracker.
+        // The prefix is hardcoded, including the namespace for GPSLogger (21-)
+        // Example: https://puretrack.io/?k=21-XXXXXXX
+        // With XXXX the device id
+
+        return "https://puretrack.io/?k=21-" + preferenceHelper.getPureTrackDeviceID();
     }
 
     @RequiresApi(api = Build.VERSION_CODES.M)

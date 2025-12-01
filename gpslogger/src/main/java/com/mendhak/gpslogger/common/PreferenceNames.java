@@ -89,7 +89,7 @@ public  class PreferenceNames {
 
     public static final String PURETRACK_LABEL = "puretrack_label";
     public static final String PURETRACK_DEVICEID = "puretrack_deviceid";
-
+    public static final String PURETRACK_PUBLIC_URL = "puretrack_public_url";
 
     public static final String HIDE_NOTIFICATION_BUTTONS = "hide_notification_buttons";
     public static final String HIDE_NOTIFICATION_FROM_STATUS_BAR = "hide_notification_from_status_bar";

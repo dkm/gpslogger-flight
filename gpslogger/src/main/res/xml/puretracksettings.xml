@@ -25,7 +25,13 @@
         app:iconSpaceReserved="false"
         android:key="puretrack_rego"
         android:singleLine="true"
-        android:title="@string/puretrack_rego" />
+        android:title="@string/puretrack_rego" />n
+
+    <Preference
+        android:key="puretrack_public_url"
+        android:title="@string/puretrack_public_url"
+        android:summary="@string/puretrack_public_url_summary"
+        app:iconSpaceReserved="false" />
 
 <ListPreference
     android:key="puretrack_type"

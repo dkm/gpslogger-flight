@@ -247,6 +247,9 @@
     <string name="puretrack_setup_title">PureTrack</string>
     <string name="puretrack_summary_detailed">PureTrack XXXX</string>
     <string name="puretrack_label">Label</string>
+    <string name="puretrack_public_url">Public URL</string>
+    <string name="puretrack_public_url_summary">URL to share with other people.</string>
+
     <string name="puretrack_label_input">Label (Optional - free form)</string>
     <string name="puretrack_deviceid">Device ID</string>
     <string name="puretrack_rego">Registration</string>

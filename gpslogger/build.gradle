@@ -45,8 +45,8 @@ android {
 
         targetSdkVersion 35
         compileSdk 35
-        versionCode 135
-        versionName "135"
+        versionCode 1135
+        versionName "1135.puretrack"
 
         // Used by AppAuth-Android
         manifestPlaceholders = [

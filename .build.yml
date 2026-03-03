@@ -4,6 +4,7 @@ image: debian/unstable
 arch: amd64
 
 packages:
+  - gettext-base # for envsubst
   - build-essential
   - android-sdk
   - openjdk-17-jdk
@@ -35,16 +36,19 @@ tasks:
       ./gradlew assembleDebugUnitTest -Dpre-dex=false --no-configuration-cache
 
   - check-tag: |
+      cd gpslogger
       if TAG=$(git describe --exact-match --tags 2>/dev/null); then
         echo "FOUND tag: $TAG"
-        echo "export TAG="$TAG" >> ~/.buildenv
+        echo "export TAG=\"$TAG\"" >> ~/.buildenv
       else
         echo "No tag found"
-        echo "export TAG="" >> ~/.buildenv
+        echo 'export TAG=""' >> ~/.buildenv
       fi
+      cat ~/.buildenv
 
   - debug-build: |
-      sed -i -e "s@{{GPSLOGGER_REF}}@$GPSLOGGER_REF@g" gpslogger/ci/debug.yml
+      cat ~/.buildenv
+      sed -i -e "s@{{GPSLOGGER_REV}}@$GPSLOGGER_REV@g" gpslogger/ci/debug.yml
       hut builds submit gpslogger/ci/debug.yml
 
   - release-build: |
@@ -52,5 +56,5 @@ tasks:
           echo "No tag, no need for release build"
           exit 0
       fi
-      sed -i -e "s@{{GPSLOGGER_REF}}@$GPSLOGGER_REF@g" gpslogger/ci/release.yml
+      sed -i -e "s@{{GPSLOGGER_REV}}@$GPSLOGGER_REV@g" gpslogger/ci/release.yml
       hut builds submit gpslogger/ci/release.yml

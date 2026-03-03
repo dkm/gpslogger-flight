@@ -11,7 +11,7 @@ packages:
   - gradle
   - sdkmanager
 sources:
-  - "https://git.sr.ht/~dkm/gpslogger#{{GPSLOGGER_REF}}"
+  - "https://git.sr.ht/~dkm/gpslogger#{{GPSLOGGER_REV}}"
 
 tasks:
   - setup: |
